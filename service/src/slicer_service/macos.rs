@@ -72,6 +72,13 @@ fn get_slicer_path(slicer: &Slicer) -> Option<PathBuf> {
             }
             return None;
         }
+        Slicer::SnapmakerOrca => [
+            "/Applications/Snapmaker_Orca.app",
+            "/Applications/Snapmaker Orca.app",
+        ]
+        .into_iter()
+        .map(PathBuf::from)
+        .find(|path| path.is_dir()),
         Slicer::Cura => {
             let path = PathBuf::from("/Applications/UltiMaker Cura.app");
             if path.exists() {

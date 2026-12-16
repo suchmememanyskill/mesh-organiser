@@ -54,7 +54,7 @@ Note: To open 'Open in ...' links from these websites, you need to enable them i
 - Import .step files (thumbnail generation does not work yet for .step files) (see settings, disabled by default)
 - Import .gcode files
 - Open slicer after importing from website (see settings, disabled by default)
-- Supported slicers: PrusaSlicer, OrcaSlicer, Cura, Bambu Studio
+- Supported slicers: PrusaSlicer, OrcaSlicer, Snapmaker Orca, Cura, Bambu Studio
     - Request more via the [Issues tab](https://github.com/suchmememanyskill/mesh-organiser/issues)
 - Deduplicates imported models using a hash
     - Importing the same model twice will not duplicate it; it'll be registered as the same model

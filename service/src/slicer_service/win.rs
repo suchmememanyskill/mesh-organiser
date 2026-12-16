@@ -124,6 +124,16 @@ fn get_slicer_path(slicer: &Slicer) -> Option<PathBuf> {
 
             return None;
         }
+        Slicer::SnapmakerOrca => [
+            r"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Snapmaker Orca",
+            r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Snapmaker Orca",
+        ]
+        .into_iter()
+        .filter_map(|key| get_registry_key(winreg::enums::HKEY_LOCAL_MACHINE, key, "InstallLocation"))
+        .map(PathBuf::from)
+        .chain(std::env::var_os("ProgramFiles").map(|dir| PathBuf::from(dir).join("Snapmaker_Orca")))
+        .map(|dir| dir.join("snapmaker-orca.exe"))
+        .find(|path| path.is_file()),
         Slicer::Cura => {
             let program_files = "C:\\Program Files";
             if let Ok(entries) = fs::read_dir(program_files) {

@@ -8,5 +8,6 @@ pub enum Slicer {
     OrcaSlicer,
     Cura,
     BambuStudio,
+    SnapmakerOrca,
     Custom,
 }

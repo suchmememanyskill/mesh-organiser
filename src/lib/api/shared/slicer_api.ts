@@ -26,6 +26,8 @@ function slicerNameToDeepLink(slicerName: string): string | null {
             return "bambustudio://open?file=";
         case "OrcaSlicer":
             return "orcaslicer://open?file=";
+        case "SnapmakerOrca":
+            return "snapmaker-orca://open?file=";
         case "Mesh Organiser":
             return "meshorganiser://open?file=";
         default:
@@ -74,6 +76,7 @@ export class DefaultSlicerApi implements ISlicerApi {
             { slicer: "PrusaSlicer", installed: true },
             { slicer: "Cura", installed: true },
             { slicer: "OrcaSlicer", installed: true },
+            { slicer: "SnapmakerOrca", installed: true },
             { slicer: "Mesh Organiser", installed: true },
         ];
     }
